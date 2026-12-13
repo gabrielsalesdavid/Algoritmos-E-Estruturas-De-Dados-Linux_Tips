@@ -28,6 +28,7 @@ O projeto combina:
 - tabelas hash, colisões, fator de carga e digest SHA-256
 - pilhas, filas e listas ligadas
 - recursão e pilha de chamadas
+- árvores binárias, árvores de busca e árvores AVL
 - análise de eficiência com notação Big O
 - exercícios de reforço em aulas ao vivo
 
@@ -40,6 +41,7 @@ Nos últimos ajustes, o repositório foi expandido para deixar o conteúdo mais 
 - inclusão de exemplos de **Big O** com buscas, ordenações e três laços aninhados para ilustrar O(n³)
 - criação de exercícios práticos em **Aulas ao Vivo** para reforçar o aprendizado, incluindo a contagem de nós em uma lista ligada
 - inclusão de exemplos de **tabelas hash**, funções hash, colisões e fator de carga, com correções para alinhar os exemplos aos conceitos
+- implementação e documentação de **árvores binárias**, busca em árvore binária, balanceamento AVL e inversão recursiva
 - organização melhor dos documentos em **Fundamentos** e **Conceitos**
 - atualização do README para facilitar a navegação por tema e por exemplo
 - inclusão de diagramas e referências visuais que ajudam a compreender listas, pilhas, filas, recursão e tabelas hash
@@ -65,6 +67,8 @@ Este material foi pensado para quem está começando. Não é necessário conhec
 | **Fila** | Atender itens na ordem em que chegaram: o primeiro colocado é o primeiro a sair. | [Fila FIFO](<src/PILHA E FILA/fila.py>) |
 | **Listas ligadas** | Conectar elementos por referências; cada elemento sabe onde está o próximo (e, na versão dupla, o anterior). | [Lista simples](<src/LISTAS LIGADAS/listas-simples-ligadas.py>), [lista dupla](<src/LISTAS LIGADAS/listas-duplamente-ligadas.py>) |
 | **Recursão** | Resolver uma tarefa com chamadas menores da mesma função até chegar a uma condição que manda parar. | [Contagem regressiva](<src/RECURSÃO/recursao.py>), [departamentos](<src/RECURSÃO/caso-recursivo.py>) |
+| **Árvore binária** | Organizar cada nó com até dois filhos e percorrer a estrutura pela esquerda e pela direita. | [Árvore básica](<src/ARVORE BINARIA/arvore-binaria.py>), [árvore de busca](<src/ARVORE BINARIA/arvore-binaria-busca.py>) |
+| **Árvore AVL** | Manter uma árvore de busca equilibrada com alturas controladas e rotações. | [Árvore balanceada](<src/ARVORE BINARIA/arvores-balanceadas.py>), [inversão](<src/ARVORE BINARIA/inerter-arvore-binaria.py>) |
 | **Big O** | Comparar como o esforço cresce em busca, ordenação e outras operações quando a quantidade de dados aumenta. | [linear](<src/BIG O NOTATION/o-n.py>), [logarítmica](<src/BIG O NOTATION/o-logn.py>), [quadrática](<src/BIG O NOTATION/o-n-quadrado.py>), [n log n](<src/BIG O NOTATION/o-nlogn.py>), [cúbica](<src/BIG O NOTATION/o-n-cubico.py>) |
 | **Aulas ao vivo** | Exercícios práticos de listas, chaveamento e listas ligadas para reforçar os conceitos em contexto real de estudo. | [lista e maior valor](<src/AULAS AO VIVO/aula-ao-vivo-1.py>), [chaveamento](<src/AULAS AO VIVO/aula-ao-vivo-2.py>), [contagem de nós](<src/AULAS AO VIVO/aula-ao-vivo-3.py>) |
 | **Crescimento do trabalho** | Comparar se uma tarefa continua simples ou exige cada vez mais passos conforme a quantidade de dados aumenta. | [Guia de conceitos](Docs/Conceitos/CONCEITOS.md#6-notação-o) |
@@ -86,6 +90,8 @@ As figuras abaixo são desenhos originais deste repositório para explicar as id
 ![Fator de carga: três itens ocupam três de oito posições](Docs/Conceitos/img/fator-carga-hash.svg)
 
 ![Como uma fila FIFO recebe itens no final e remove pelo começo](Docs/Conceitos/img/fila-fifo.svg)
+
+![Estrutura de uma árvore binária de busca e busca pelo valor 40](Docs/Conceitos/img/arvore-binaria.svg)
 
 As figuras de [índices](Docs/Conceitos/img/lista-indices.svg), [listas ligadas](Docs/Conceitos/img/listas-ligadas.svg) e [pilha](Docs/Conceitos/img/pilha-lifo.svg) complementam os exemplos correspondentes.
 
@@ -112,7 +118,8 @@ Uma ordem sugerida para explorar o conteúdo:
 4. **Estude tabelas hash:** [consulta por chave](<src/TABELAS HASH/tabela-hash.py>), [função hash e SHA-256](<src/TABELAS HASH/funcoes-hash.py>), [colisões](<src/TABELAS HASH/colisoes.py>) e [fator de carga](<src/TABELAS HASH/fator-de-carga.py>).
 5. **Entenda pilhas, filas e estruturas ligadas:** [pilha LIFO](<src/PILHA E FILA/pilhas.py>), [fila FIFO](<src/PILHA E FILA/fila.py>), [lista simplesmente ligada](<src/LISTAS LIGADAS/listas-simples-ligadas.py>) e [lista duplamente ligada](<src/LISTAS LIGADAS/listas-duplamente-ligadas.py>).
 6. **Explore recursão:** [contagem regressiva](<src/RECURSÃO/recursao.py>), [caso-base](<src/RECURSÃO/caso-base.py>), [árvore de departamentos](<src/RECURSÃO/caso-recursivo.py>) e [pilha de chamadas](<src/RECURSÃO/pilha-de-chamads.py>).
-7. **Aprofunde os conceitos:** consulte [Fundamentos de Python e estruturas de dados](Docs/Fundamentos/FUNDAMENTOS.md), [Conceitos de algoritmos e estruturas de dados](Docs/Conceitos/CONCEITOS.md) e os diagramas visuais.
+7. **Estude árvores binárias:** [estrutura básica](<src/ARVORE BINARIA/arvore-binaria.py>), [árvore de busca](<src/ARVORE BINARIA/arvore-binaria-busca.py>), [balanceamento AVL](<src/ARVORE BINARIA/arvores-balanceadas.py>) e [inversão recursiva](<src/ARVORE BINARIA/inerter-arvore-binaria.py>).
+8. **Aprofunde os conceitos:** consulte [Fundamentos de Python e estruturas de dados](Docs/Fundamentos/FUNDAMENTOS.md), [Conceitos de algoritmos e estruturas de dados](Docs/Conceitos/CONCEITOS.md) e os diagramas visuais.
 
 > **Dica para iniciantes:** leia primeiro os comentários, execute um exemplo por vez e experimente alterar os dados de entrada. Quando um arquivo tiver uma limitação conhecida, consulte [Antes de executar todos os exemplos](#-antes-de-executar-todos-os-exemplos).
 
@@ -129,6 +136,8 @@ Cada estrutura organiza os dados de um jeito diferente. A escolha depende do tip
 | **Pilha** | Segue a regra LIFO: o último item inserido é o primeiro removido. | Modelar ações como desfazer operações ou acompanhar chamadas de funções. | O exemplo usa `deque` como base e apresenta operações de pilha. |
 | **Fila** | Segue a regra FIFO: o primeiro item inserido é o primeiro removido. | Processar tarefas ou atendimentos na ordem de chegada. | O exemplo usa `deque`, adiciona itens no final e remove pelo começo. |
 | **Tabela hash** | Relaciona chaves a valores para permitir consultas eficientes. | Localizar rapidamente um registro por um identificador, como um SKU. | `dict` e `set` usam hash por baixo; colisões são tratadas pela implementação. O custo de consulta costuma ser O(1) em média, não uma garantia de tempo instantâneo. |
+| **Árvore binária** | Cada nó pode ter uma referência para um filho à esquerda e outra para um filho à direita. | Representar hierarquias, organizar dados por comparação e estudar percursos recursivos. | Uma árvore desbalanceada pode perder a vantagem da busca; por isso, árvores AVL controlam a altura. |
+| **Árvore AVL** | Árvore binária de busca cuja diferença de altura dos filhos é controlada por rotações. | Manter inserção e busca próximas de O(log n), inclusive para entradas ordenadas. | Exige atualizar alturas e decidir qual das quatro situações de balanceamento ocorreu após cada inserção. |
 
 Uma forma simples de decidir é perguntar: **preciso de posições, de itens únicos ou de uma consulta por chave?** Para posições, considere uma lista; para unicidade e operações entre grupos, um conjunto; para relacionar identificadores e informações, um dicionário. Pilhas e listas ligadas aparecem nos exemplos para explorar regras e referências específicas.
 
@@ -160,6 +169,7 @@ Este projeto está organizado por tema para facilitar a leitura e a prática. Ca
 │   └── Fundamentos/
 │       └── FUNDAMENTOS.md       # Guia de sintaxe e estruturas
 └── src/
+    ├── ARVORE BINARIA/         # árvore básica, busca, AVL e inversão
     ├── AULAS AO VIVO/           # exercícios de aula e reforço de listas
     ├── BIG O NOTATION/         # exemplos de O(1), O(log n), O(n), O(n log n), O(n²) e O(n³)
     ├── DICIONÁRIOS E SETS/      # set, dict, JSON e dados de exemplo
@@ -264,6 +274,18 @@ Abaixo está uma visão geral dos arquivos e dos temas principais tratados no re
 
 </details>
 
+<details>
+<summary><strong>Árvores binárias e AVL</strong></summary>
+
+| Exemplo | Conceitos |
+| --- | --- |
+| [`arvore-binaria.py`](<src/ARVORE BINARIA/arvore-binaria.py>) | Classe `No`, raiz, filhos esquerdo e direito e atribuição de referências |
+| [`arvore-binaria-busca.py`](<src/ARVORE BINARIA/arvore-binaria-busca.py>) | Regras menor à esquerda e maior à direita, inserção, busca e percurso em ordem |
+| [`arvores-balanceadas.py`](<src/ARVORE BINARIA/arvores-balanceadas.py>) | Altura dos nós, fator de balanceamento, quatro rotações AVL e complexidade O(log n) |
+| [`inerter-arvore-binaria.py`](<src/ARVORE BINARIA/inerter-arvore-binaria.py>) | Percurso recursivo e troca dos lados esquerdo e direito em todos os nós |
+
+</details>
+
 ## 🖼️ Conceitos em imagens
 
 Os diagramas são **ilustrações conceituais** das estruturas, não capturas de tela de programas em execução.
@@ -297,6 +319,14 @@ Os diagramas são **ilustrações conceituais** das estruturas, não capturas de
 <br>
 
 ![Diagrama conceitual dos índices de uma lista Python](Docs/Conceitos/img/lista-indices.svg)
+
+</details>
+
+<details>
+<summary><strong>Ver diagrama da árvore binária de busca</strong></summary>
+<br>
+
+![Diagrama conceitual de árvore binária de busca](Docs/Conceitos/img/arvore-binaria.svg)
 
 </details>
 
@@ -365,9 +395,10 @@ Os exercícios ainda têm limitações descritas acima; execute somente depois d
 
 - **[Fundamentos de Python e estruturas de dados](Docs/Fundamentos/FUNDAMENTOS.md):** guia passo a passo de nomes e valores, tipos, listas, conjuntos, dicionários, condições, repetições, funções, classes, arquivos JSON, recursão, pilhas, filas e crescimento do trabalho.
 - **[Conceitos de algoritmos e estruturas de dados](Docs/Conceitos/CONCEITOS.md):** explica em linguagem simples como escolher coleções, como listas ligadas guardam conexões, como funcionam pilhas e filas, o que acontece durante a recursão e como entender O(1), O(log n), O(n), O(n²) e O(n³).
+- **Árvores binárias:** os exemplos em [`src/ARVORE BINARIA`](<src/ARVORE BINARIA>) apresentam raiz e filhos, busca em árvore de busca, equilíbrio AVL, inversão recursiva e percursos em ordem. O guia de [Conceitos](Docs/Conceitos/CONCEITOS.md#9-árvores-binárias) explica as comparações e complexidades.
 - **Tabelas hash:** os exemplos em [`src/TABELAS HASH`](<src/TABELAS HASH>) exploram consulta por chave, colisões, fator de carga e o digest SHA-256 de um JSON. O guia de [Conceitos](Docs/Conceitos/CONCEITOS.md#7-tabelas-hash-dicionários-e-colisões) diferencia o hash de coleções do hash criptográfico.
 - **Comentários no código:** os arquivos `.py` em `src/` incluem explicações em português das sintaxes e operações estudadas.
-- **Diagramas:** os SVGs em `Docs/Conceitos/img/` ilustram índices, coleções, listas ligadas, pilhas, recursão, leitura/gravação JSON e tabelas hash.
+- **Diagramas:** os SVGs em `Docs/Conceitos/img/` ilustram índices, coleções, listas ligadas, pilhas, recursão, leitura/gravação JSON, tabelas hash e árvores binárias.
 
 ## 🔗 Como os assuntos se conectam
 
@@ -376,8 +407,9 @@ Os tópicos do repositório formam uma sequência: primeiro, os valores são gua
 1. **Dados e coleções:** listas, conjuntos e dicionários oferecem formas diferentes de guardar valores. Entender suas diferenças ajuda a escolher como representar uma situação.
 2. **Algoritmos sobre coleções:** condições e repetições permitem selecionar, contar e transformar os itens. Índices e tamanho ajudam a controlar o acesso sem ultrapassar os limites da lista.
 3. **Estruturas com regras próprias:** pilhas e listas ligadas demonstram como operações e referências determinam a forma de inserir, localizar e remover elementos.
-4. **Recursão:** uma função divide a tarefa em chamadas menores. O caso-base define quando parar, e as chamadas pendentes ficam registradas na pilha de chamadas.
-5. **Eficiência:** a notação O ajuda a discutir como o trabalho muda com a quantidade de dados. Ela complementa a leitura do código, mas não substitui a análise da operação específica.
+4. **Hierarquias com nós:** árvores binárias guardam referências esquerda e direita. Uma árvore de busca usa comparações para localizar um valor, enquanto uma árvore AVL executa rotações para manter a altura controlada.
+5. **Recursão:** uma função divide a tarefa em chamadas menores. O caso-base define quando parar, e as chamadas pendentes ficam registradas na pilha de chamadas.
+6. **Eficiência:** a notação O ajuda a discutir como o trabalho muda com a quantidade de dados. Ela complementa a leitura do código, mas não substitui a análise da operação específica.
 
 Ao comparar uma lista Python com uma lista ligada, por exemplo, observe que ambas podem representar uma sequência, mas guardam e percorrem seus elementos de maneiras diferentes. Uma pilha, por sua vez, descreve uma regra de uso — inserir e remover pelo topo — e pode ser construída sobre outra estrutura, como o `deque` usado no exemplo.
 

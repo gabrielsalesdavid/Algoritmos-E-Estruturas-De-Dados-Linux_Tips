@@ -35,6 +35,7 @@ class ArvoreAVL:
         no_desbalanceado.direita = filho_do_meio
 
         self._atualizar_altura(no_desbalanceado)
+        self._atualizar_altura(novo_pai)
         return novo_pai
 
     def _rotacao_direita(self, no_desbalanceado):
@@ -72,9 +73,21 @@ class ArvoreAVL:
                 print(f"    [!] Desbalanceou no {no_atual.valor} (Esq-Esq) -> Rotação à Direita")
             return self._rotacao_direita(no_atual)
 
+        if fator > 1 and valor > no_atual.esquerda.valor:
+            if mostrar_logs:
+                print(f"    [!] Desbalanceou no {no_atual.valor} (Esq-Dir) -> Rotação à Esquerda e depois à Direita")
+            no_atual.esquerda = self._rotacao_esquerda(no_atual.esquerda)
+            return self._rotacao_direita(no_atual)
+
         if fator < -1 and valor > no_atual.direita.valor:
             if mostrar_logs:
                 print(f"    [!] Desbalanceou no {no_atual.valor} (Dir-Dir) -> Rotação à Esquerda!")
+            return self._rotacao_esquerda(no_atual)
+
+        if fator < -1 and valor < no_atual.direita.valor:
+            if mostrar_logs:
+                print(f"    [!] Desbalanceou no {no_atual.valor} (Dir-Esq) -> Rotação à Direita e depois à Esquerda")
+            no_atual.direita = self._rotacao_direita(no_atual.direita)
             return self._rotacao_esquerda(no_atual)
 
         return no_atual

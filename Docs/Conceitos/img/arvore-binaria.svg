@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Árvore binária de busca</title>
+  <desc id="desc">Diagrama de uma árvore binária de busca com raiz cinquenta e percursos em ordem e comparações de inserção e busca.</desc>
+  <rect width="1000" height="620" rx="18" fill="#f7f9fc"/>
+  <text x="500" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#183153">Árvore binária de busca</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <g fill="#fff3d6" stroke="#b7791f" stroke-width="3">
+      <circle cx="500" cy="105" r="38"/>
+      <circle cx="320" cy="220" r="38"/>
+      <circle cx="680" cy="220" r="38"/>
+      <circle cx="220" cy="335" r="38"/>
+      <circle cx="420" cy="335" r="38"/>
+      <circle cx="580" cy="335" r="38"/>
+      <circle cx="780" cy="335" r="38"/>
+    </g>
+    <g fill="#183153" font-size="20" font-weight="700">
+      <text x="500" y="112">50</text>
+      <text x="320" y="227">30</text>
+      <text x="680" y="227">70</text>
+      <text x="220" y="342">20</text>
+      <text x="420" y="342">40</text>
+      <text x="580" y="342">60</text>
+      <text x="780" y="342">80</text>
+    </g>
+  </g>
+
+  <g stroke="#183153" stroke-width="4" fill="none">
+    <path d="M468 130L350 190"/>
+    <path d="M532 130L650 190"/>
+    <path d="M290 245L244 305"/>
+    <path d="M350 245L396 305"/>
+    <path d="M650 245L604 305"/>
+    <path d="M710 245L756 305"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#52657a" text-anchor="middle">
+    <text x="500" y="157">menor vai para a esquerda</text>
+    <text x="500" y="178">maior vai para a direita</text>
+  </g>
+
+  <rect x="70" y="420" width="860" height="150" rx="12" fill="#eef4ff" stroke="#a8bdd8"/>
+  <text x="95" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#183153">Como a busca encontra 40</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#183153">
+    <text x="95" y="494">1. Começa em 50 — como 40 é menor, escolhe a esquerda.</text>
+    <text x="95" y="526">2. Entra em 30 — como 40 é maior, escolhe a direita.</text>
+    <text x="95" y="558">3. Encontra 40 e encerra a busca.</text>
+  </g>
+</svg>

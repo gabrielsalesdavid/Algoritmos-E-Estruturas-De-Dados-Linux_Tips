@@ -44,9 +44,9 @@ class ArvoreBinaria:
             return True
 
         if valor < no_atual.valor:
-            return self._busca_no(no_atual.esquerda, valor)
+            return self._buscar_no(no_atual.esquerda, valor)
 
-        return self._busca_no(no_atual.direita, valor)
+        return self._buscar_no(no_atual.direita, valor)
 
     def exibir_em_ordem(self):
         resultado = []

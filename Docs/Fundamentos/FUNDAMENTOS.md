@@ -285,6 +285,41 @@ No exercício [`aula-ao-vivo-3.py`](<../../src/AULAS AO VIVO/aula-ao-vivo-3.py>)
 
 Cada nó guarda referências `proximo` e `anterior`. A lista também mantém `cabeca` e `cauda`, facilitando a inserção no final. Ao remover um nó, as referências dos vizinhos e as extremidades precisam ser atualizadas.
 
+### Árvores binárias
+
+Uma árvore binária organiza valores em nós. Cada nó pode ter até dois filhos: `esquerda` e `direita`. O nó inicial é chamado de **raiz**. A ausência de filho é representada por `None`. Ao contrário de uma lista, não há uma sequência única de posições; os valores são encontrados seguindo referências a partir da raiz.
+
+No exemplo [`arvore-binaria.py`](<../../src/ARVORE BINARIA/arvore-binaria.py>), a raiz recebe `50`, o filho esquerdo recebe `30` e o filho direito recebe `70`. O script apenas monta essa estrutura e mostra os valores ligados pela raiz.
+
+Uma **árvore binária de busca** também precisa respeitar uma regra: valores menores ficam à esquerda e valores maiores ficam à direita. Essa propriedade permite decidir em qual lado continuar uma busca sem percorrer todos os nós.
+
+O exemplo [`arvore-binaria-busca.py`](<../../src/ARVORE BINARIA/arvore-binaria-busca.py>) cria uma árvore com `50`, `30`, `70`, `20`, `40`, `60` e `80`. Para buscar `40`, o percurso inicia em `50`, vai para `30` e depois para `40`. Para buscar `99`, a busca termina ao encontrar uma referência vazia.
+
+Os percursos em árvores usam recursão:
+
+- **Em ordem:** esquerda, nó atual, direita. Em uma árvore binária de busca, produz os valores em ordem crescente.
+- **Pré-ordem:** nó atual, esquerda, direita.
+- **Pós-ordem:** esquerda, direita, nó atual.
+
+O arquivo atual demonstra o percurso em ordem e devolve uma nova lista com os valores encontrados.
+
+### Árvores AVL
+
+Uma árvore binária comum pode ficar muito alta quando valores são inseridos em ordem crescente. Por exemplo, inserir `1, 2, 3, ..., 1023` pode formar um "espeto", com aproximadamente 1023 níveis e busca em `O(n)`.
+
+Uma árvore AVL é uma árvore binária de busca que tenta manter a diferença de altura entre os filhos de cada nó entre `-1`, `0` e `1`. Após uma inserção, o programa calcula o fator de balanceamento e executa uma rotação quando necessário:
+
+| Padrão | Situação | Correção |
+| --- | --- | --- |
+| Esquerda-esquerda | Subárvore mais alta à esquerda do filho esquerdo | Rotação à direita |
+| Esquerda-direita | Subárvore mais alta à direita do filho esquerdo | Rotação à esquerda e depois à direita |
+| Direita-direita | Subárvore mais alta à direita do filho direito | Rotação à esquerda |
+| Direita-esquerda | Subárvore mais alta à esquerda do filho direito | Rotação à direita e depois à esquerda |
+
+O exemplo [`arvores-balanceadas.py`](<../../src/ARVORE BINARIA/arvores-balanceadas.py>) guarda a altura de cada nó, atualiza essa altura após as inserções e aplica os quatro padrões de rotação. Com balanceamento, a busca de uma árvore AVL com `n` nós mantém custo médio e pior caso `O(log n)`.
+
+O arquivo [`inerter-arvore-binaria.py`](<../../src/ARVORE BINARIA/inerter-arvore-binaria.py>) percorre a árvore recursivamente e troca `esquerda` por `direita` em cada nó. O resultado é o espelhamento da árvore original.
+
 ### Custos intuitivos das operações
 
 | Estrutura/operação | Custo típico | Motivo |
@@ -298,6 +333,10 @@ Cada nó guarda referências `proximo` e `anterior`. A lista também mantém `ca
 | Lista ligada: buscar valor | O(n) | Percorre os nós sequencialmente |
 | Lista simplesmente ligada: inserir no final | O(n) neste exemplo | Percorre do início porque não mantém referência de cauda |
 | Lista duplamente ligada: inserir no final | O(1) neste exemplo | Usa a referência `cauda` |
+| Árvore binária de busca: inserir/buscar em árvore equilibrada | O(log n) | Cada comparação decide por um dos lados e a altura cresce lentamente |
+| Árvore binária de busca: inserir/buscar em espeto | O(n) | Todos os nós podem ficar em uma única direção |
+| Árvore AVL: inserir/buscar | O(log n) | Rotações controlam a altura da árvore |
+| Percurso em ordem: visitar todos os nós | O(n) | Cada nó é visitado uma vez |
 
 `O(...)` descreve como o trabalho cresce com o tamanho dos dados, não o tempo exato de execução.
 
@@ -320,5 +359,6 @@ Com três laços que percorrem `n` valores cada, o total pode chegar a `n × n �
 - **Pilha e fila:** `src/PILHA E FILA/pilhas.py` e `src/PILHA E FILA/fila.py`.
 - **Listas ligadas:** `src/LISTAS LIGADAS/listas-simples-ligadas.py` e `listas-duplamente-ligadas.py`.
 - **Recursão e chamadas:** `src/RECURSÃO/recursao.py`, `caso-base.py`, `caso-recursivo.py`, `pilha-de-chamads.py` e `pilha-recursiva.py`.
+- **Árvores binárias:** `src/ARVORE BINARIA/arvore-binaria.py`, `arvore-binaria-busca.py`, `arvores-balanceadas.py` e `inerter-arvore-binaria.py`.
 
 Comentários nos arquivos-fonte explicam a sintaxe e a intenção local de cada trecho; este documento reúne os conceitos e o contexto para estudo.

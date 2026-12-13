@@ -154,7 +154,79 @@ O passo 5 substitui o conteúdo existente. O exercício verifica se o título qu
 
 O script se chama `json-exemplo.py`, e não `json.py`, para que o nome local não esconda o módulo padrão `json` quando Python tentar importá-lo.
 
-## 9. Como navegar pelos exemplos
+## 9. Árvores binárias
+
+Uma árvore binária representa elementos a partir de uma estrutura hierárquica. O primeiro nó é a raiz; cada nó pode apontar para um filho à esquerda e um filho à direita. Um nó que não tem filhos é chamado de folha. O caminho entre a raiz e um nó é uma sequência de referências.
+
+No exemplo [`arvore-binaria.py`](<../../src/ARVORE BINARIA/arvore-binaria.py>), o nó `50` é a raiz, `30` é o filho da esquerda e `70` é o filho da direita. Os nós não ficam automaticamente ordenados: o script demonstra apenas a relação pai-filho.
+
+Uma árvore binária de busca adiciona uma regra de organização:
+
+- valores menores que o nó atual ficam no lado esquerdo;
+- valores maiores ficam no lado direito;
+- valores iguais não são inseridos novamente pelo exemplo atual.
+
+Esse desenho permite ignorar um lado inteiro durante uma busca. Ainda assim, a busca pode precisar percorrer todos os níveis em uma árvore muito desbalanceada.
+
+![Estrutura de uma árvore binária de busca e seus percursos](img/arvore-binaria.svg)
+
+### Inserção e busca
+
+O exemplo [`arvore-binaria-busca.py`](<../../src/ARVORE BINARIA/arvore-binaria-busca.py>) usa esta sequência:
+
+```text
+50, 30, 70, 20, 40, 60, 80
+```
+
+O resultado será uma árvore cuja raiz é `50`; o lado esquerdo contém `30, 20, 40` e o lado direito contém `70, 60, 80`. Para inserir um valor, o algoritmo começa na raiz e compara o novo valor com o nó atual até encontrar uma posição vazia.
+
+Na busca de `40`, o percurso é `50 -> 30 -> 40`: a comparação em `50` escolhe a esquerda e a comparação em `30` escolhe a direita. Na busca de `99`, o percurso chega a `80 -> None`; nesse ponto, o método informa que o valor não existe.
+
+| Operação em árvore binária de busca | Árvore equilibrada | Árvore desbalanceada |
+| --- | --- | --- |
+| Inserir | O(log n) em média | Pode chegar a O(n) |
+| Buscar | O(log n) em média | Pode chegar a O(n) |
+| Percorrer todos os nós | O(n) | O(n) |
+| Memória adicional da recursão | O(h), em que `h` é a altura | Pior caso O(n) |
+
+Os custos dependem da altura `h`. Uma árvore equilibrada mantém `h` próximo de `log n`; uma árvore em forma de espeto pode ter `h = n`.
+
+### Percursos
+
+Percorrer significa visitar todos os nós sem esquecer nenhum. As formas recursivas usam a pilha de chamadas:
+
+- **Em ordem:** visita o lado esquerdo, o nó atual e o lado direito. Em uma árvore binária de busca, a saída fica em ordem crescente.
+- **Pré-ordem:** visita o nó atual antes dos filhos.
+- **Pós-ordem:** visita os filhos antes do nó atual.
+
+No exemplo atual, `exibir_em_ordem()` cria uma lista vazia, percorre os lados esquerdo e direito com recursão e acrescenta cada valor à lista.
+
+### Árvore AVL
+
+A classe [`ArvoreAVL`](<../../src/ARVORE BINARIA/arvores-balanceadas.py>) mantém o princípio da árvore binária de busca e acrescenta balanceamento. Cada nó guarda uma altura. O fator de balanceamento compara a altura da subárvore esquerda com a da subárvore direita.
+
+Se o fator estiver fora do intervalo permitido, uma ou duas rotações reorganizam os nós. Isso mantém a diferença de altura dos filhos controlada:
+
+```text
+10, 20, 30  -> desbalanceamento Direita-Direita -> rotação à esquerda
+30, 20, 10  -> desbalanceamento Esquerda-Esquerda -> rotação à direita
+20, 10, 30  -> desbalanceamento Esquerda-Direita -> esquerda e direita
+10, 30, 20  -> desbalanceamento Direita-Esquerda -> direita e esquerda
+```
+
+A demonstração insere `10, 20, 30, 40, 50` e mostra a estrutura final. Outra demonstração insere `1` até `1023` em ordem crescente e compara uma árvore comum, que seria um espeto, com a AVL, cuja altura cresce logaritmicamente.
+
+### Inverter uma árvore
+
+[`inerter-arvore-binaria.py`](<../../src/ARVORE BINARIA/inerter-arvore-binaria.py>) recebe a raiz de uma árvore e troca os filhos de cada nó:
+
+```python
+no.esquerda, no.direita = no.direita, no.esquerda
+```
+
+Depois a função chama a si mesma para inverter as subárvores esquerda e direita. A operação é um espelhamento: os valores continuam os mesmos, mas a direção esquerda-direita muda em cada nível.
+
+## 10. Como navegar pelos exemplos
 
 | Se quer entender... | Comece por... | Depois experimente... |
 | --- | --- | --- |
@@ -165,10 +237,12 @@ O script se chama `json-exemplo.py`, e não `json.py`, para que o nome local nã
 | Guardar itens por ordem de saída | `src/PILHA E FILA/pilhas.py` | Observe o caso de pilha vazia e o método `peek()` |
 | Conectar elementos | `src/LISTAS LIGADAS/listas-simples-ligadas.py` | Compare com `listas-duplamente-ligadas.py` |
 | Resolver um problema em chamadas menores | `src/RECURSÃO/recursao.py` | Compare o caso-base com a árvore em `caso-recursivo.py` |
+| Representar valores em uma hierarquia | `src/ARVORE BINARIA/arvore-binaria.py` | Compare com a busca em `arvore-binaria-busca.py` |
+| Controlar altura de uma árvore binária | `src/ARVORE BINARIA/arvores-balanceadas.py` | Observe as rotações e compare com `inerter-arvore-binaria.py` |
 | Comparar custo de algoritmos | `src/BIG O NOTATION/o-n.py` | Explore também `o-logn.py`, `o-n-quadrado.py`, `o-nlogn.py` e `o-n-cubico.py` |
 | Reforçar conceitos com exercícios de aula | `src/AULAS AO VIVO/aula-ao-vivo-1.py` | Veja também `aula-ao-vivo-2.py` para o chaveamento e `aula-ao-vivo-3.py` para a lista ligada |
 
-## 10. Palavras que aparecem nos exemplos
+## 11. Palavras que aparecem nos exemplos
 
 | Palavra | Significado em linguagem simples |
 | --- | --- |
@@ -186,6 +260,12 @@ O script se chama `json-exemplo.py`, e não `json.py`, para que o nome local nã
 | **Hash** | Um valor calculado a partir de uma chave para apoiar sua localização em uma tabela hash. |
 | **Colisão** | Quando chaves diferentes produzem o mesmo hash ou apontam para a mesma posição da tabela. |
 | **Fator de carga** | A razão entre a quantidade de itens armazenados e a capacidade da tabela hash. |
+| **Raiz** | O nó inicial de uma árvore. |
+| **Filho** | O nó ligado abaixo de outro nó pela referência esquerda ou direita. |
+| **Folha** | Um nó que não possui filho esquerdo nem direito. |
+| **Árvore binária de busca** | Uma árvore que coloca valores menores à esquerda e maiores à direita. |
+| **Percurso em ordem** | Visita recursivamente esquerda, nó atual e direita. Em uma árvore de busca, produz uma ordem crescente. |
+| **Árvore AVL** | Árvore binária de busca balanceada que usa alturas e rotações para controlar o crescimento. |
 | **O(n)** | Uma forma curta de dizer que o trabalho pode crescer junto com a quantidade de itens `n`. |
 
 Quando surgir outra palavra nova, use os exemplos como contexto: observe que dado entra, qual ação é feita e qual resultado sai. O objetivo não é decorar nomes, mas conseguir explicar o que o programa faz.
